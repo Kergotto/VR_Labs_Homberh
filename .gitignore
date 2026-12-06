@@ -37,3 +37,7 @@ Thumbs.db
 /materials/
 /reports/
 /_tools/
+
+# --- Локальні інструменти розробки ---
+/Assets/_Dev/
+/Assets/_Dev.meta
