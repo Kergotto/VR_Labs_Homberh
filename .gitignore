@@ -1,0 +1,39 @@
+# --- Unity-generated folders ---
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# --- IDE ---
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# --- Інше ---
+*.apk
+*.aab
+crashlytics-buildid.txt
+sysinfo.txt
+.DS_Store
+Thumbs.db
+
+# --- Локальні матеріали (звіти, завдання) ---
+/materials/
+/reports/
+/_tools/
