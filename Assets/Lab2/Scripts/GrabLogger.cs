@@ -10,6 +10,7 @@ public class GrabLogger : MonoBehaviour
 {
     public float throwSpeed = 1.2f;   // м/с, з якої відпускання вважається кидком
     public Color hoverTint = new Color(0.35f, 0.75f, 1f);
+    public bool handTracking;          // ЛР4: у журналі вказується рука і спосіб захоплення (щипок)
 
     XRGrabInteractable grab;
     PcPart part;
@@ -70,7 +71,15 @@ public class GrabLogger : MonoBehaviour
     void OnGrab(SelectEnterEventArgs args)
     {
         if (args.interactorObject is XRSocketInteractor) return;
-        EventLog.Add($"Взято: {part.displayName}", EventLog.Info);
+        EventLog.Add($"Взято: {part.displayName}{HowGrabbed(args.interactorObject)}", EventLog.Info);
+    }
+
+    string HowGrabbed(IXRSelectInteractor interactor)
+    {
+        if (!handTracking) return "";
+        string hand = interactor.handedness == InteractorHandedness.Left ? "лівої" : "правої";
+        bool far = interactor is NearFarInteractor nf && nf.selectionRegion.Value == NearFarInteractor.Region.Far;
+        return $" – щипком {hand} руки ({(far ? "здалеку, променем" : "зблизька")})";
     }
 
     void OnRelease(SelectExitEventArgs args)
