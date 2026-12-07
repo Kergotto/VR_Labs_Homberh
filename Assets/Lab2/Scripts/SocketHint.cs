@@ -11,6 +11,7 @@ public class SocketHint : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+        if (!enabled) return;   // підказки вимкнено у формі ЛР3
         var part = other.GetComponentInParent<PcPart>();
         if (!part || socket.Accepts(part) || socket.Occupied || Time.time < nextHint) return;
         nextHint = Time.time + 2f;
