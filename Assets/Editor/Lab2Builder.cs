@@ -79,7 +79,7 @@ public static class Lab2Builder
         return rig;
     }
 
-    static void BuildTeleport(WorkshopBuilder.Refs w)
+    public static void BuildTeleport(WorkshopBuilder.Refs w)
     {
         // Уся підлога – Teleportation Area
         var floor = w.environment.Find("Підлога").gameObject;
@@ -100,7 +100,7 @@ public static class Lab2Builder
         Anchor("Якір_вхід", new Vector3(2.4f, 0f, -1.8f), -45f);
     }
 
-    static int BuildParts()
+    public static int BuildParts()
     {
         var root = BuildKit.Empty("Деталі", null, Vector3.zero).transform;
         float y = WorkshopBuilder.BenchTop;
