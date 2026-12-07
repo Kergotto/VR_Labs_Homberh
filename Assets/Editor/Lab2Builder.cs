@@ -193,7 +193,7 @@ public static class Lab2Builder
         return log;
     }
 
-    static TextMeshProUGUI WorldPanel(string name, Vector3 pos, float yaw, Vector2 size, string text, float fontSize)
+    public static TextMeshProUGUI WorldPanel(string name, Vector3 pos, float yaw, Vector2 size, string text, float fontSize)
     {
         var go = new GameObject(name, typeof(Canvas), typeof(CanvasScaler));
         var canvas = go.GetComponent<Canvas>();
