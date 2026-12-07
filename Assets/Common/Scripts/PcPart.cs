@@ -38,6 +38,7 @@ public class PcPart : MonoBehaviour
     {
         float speed = collision.relativeVelocity.magnitude;
         if (speed < 0.6f) return; // легкі дотики не логуємо
+        if (collision.collider is CharacterController) return; // тіло гравця у VR – не перешкода
 
         if (collision.collider.CompareTag("Floor"))
         {

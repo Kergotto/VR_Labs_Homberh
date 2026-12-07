@@ -9,6 +9,7 @@
 ## Середовище
 
 - Unity 6000.3.30f1 (Unity 6.3 LTS), Universal Render Pipeline, модуль Android Build Support
+- XR Interaction Toolkit 3.7.0, OpenXR Plugin 1.19.0
 - Meta XR Simulator 207.1 (тестування без шолома)
 
 ## Лабораторні роботи
@@ -16,5 +17,15 @@
 | № | Тема | Гілка | Сцена |
 |---|---|---|---|
 | 1 | 3D-сцена, префаби, скрипти, фізика колізій | `lab-1` | `Assets/Lab1/Scenes/Lab1_Workshop.unity` |
+| 2 | VR-сцена: XR Rig, телепорт і плавний рух з віньєткою, захоплення й кидок, сокети | `lab-2` | `Assets/Lab2/Scenes/Lab2_VR.unity` |
 
 Кожна лабораторна виконується в окремій гілці `lab-N` і після готовності зливається в `main`.
+
+## Запуск VR-сцен у Meta XR Simulator
+
+1. Встановити Meta XR Simulator (за замовчуванням `C:\Program Files\MetaXRSimulator\v207.1`).
+2. У меню **VR Labs** увімкнути **Запуск у Meta XR Simulator**.
+3. Натиснути **Play** – вікно симулятора відкриється автоматично.
+
+Якщо шлях профілю Windows містить не-ASCII символи, вікно симулятора запускається з профілем
+у `D:\xrsim_home` (або `C:\xrsim_home`), інакше воно аварійно завершується.
