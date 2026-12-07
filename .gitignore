@@ -41,3 +41,7 @@ Thumbs.db
 # --- Локальні інструменти розробки ---
 /Assets/_Dev/
 /Assets/_Dev.meta
+
+# --- Дані мок-сервера ЛР5 ---
+/Server/reports.jsonl
+__pycache__/

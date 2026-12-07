@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -13,6 +15,24 @@ public class QuizWizard : MonoBehaviour
         public string[] options;
         public int correct;
     }
+
+    // Підсумок спроби для зовнішніх модулів (ЛР5 надсилає його на сервер)
+    public class Mistake
+    {
+        public string step, question, chosen, correct;
+    }
+
+    public class Attempt
+    {
+        public DateTime startedAt, finishedAt;
+        public float durationSec;
+        public int score, total;
+        public bool passed, practiceDone;
+        public readonly List<Mistake> mistakes = new List<Mistake>();
+    }
+
+    public event Action Started;
+    public event Action<Attempt> Finished;
 
     public TMP_Text stepLabel, title, body, feedback;
     public RectTransform progressFill;
@@ -52,6 +72,7 @@ public class QuizWizard : MonoBehaviour
     bool answered;
     int score;
     float startTime;
+    Attempt attempt;
 
     void Start()
     {
@@ -69,11 +90,21 @@ public class QuizWizard : MonoBehaviour
     {
         switch (step)
         {
-            case Step.Intro: score = 0; startTime = Time.time; Enter(Step.Safety); break;
+            case Step.Intro:
+                score = 0;
+                startTime = Time.time;
+                attempt = new Attempt { startedAt = DateTime.Now, total = Total };
+                Started?.Invoke();
+                Enter(Step.Safety);
+                break;
             case Step.Safety: Enter(Step.Slot); break;
             case Step.Slot: Enter(Step.Practice); break;
             case Step.Practice:
-                if (!answered) EventLog.Add("Візард: практичний крок пропущено", EventLog.Warn);
+                if (!answered)
+                {
+                    EventLog.Add("Візард: практичний крок пропущено", EventLog.Warn);
+                    attempt.mistakes.Add(new Mistake { step = "Практика", question = "Встановити процесор у сокет", chosen = "пропущено", correct = "процесор у сокеті" });
+                }
                 Enter(Step.Memory);
                 break;
             case Step.Memory: Finish(); break;
@@ -130,6 +161,7 @@ public class QuizWizard : MonoBehaviour
         answered = true;
         bool ok = i == q.correct;
         if (ok) score++;
+        else attempt.mistakes.Add(new Mistake { step = title.text, question = q.text, chosen = q.options[i], correct = q.options[q.correct] });
         foreach (var b in options) b.interactable = false;
         options[q.correct].image.color = RightColor;
         if (!ok) options[i].image.color = WrongColor;
@@ -170,6 +202,13 @@ public class QuizWizard : MonoBehaviour
                                : "<color=#FF8080>Результат збережено. Повторіть матеріал і спробуйте ще раз.</color>";
         SetNext("Пройти знову", true);
         EventLog.Add("Візард: підсумок " + result, passed ? EventLog.Good : EventLog.Bad);
+
+        attempt.finishedAt = DateTime.Now;
+        attempt.durationSec = t;
+        attempt.score = score;
+        attempt.passed = passed;
+        attempt.practiceDone = attempt.mistakes.TrueForAll(m => m.step != "Практика");
+        Finished?.Invoke(attempt);
     }
 
     string PreviousResult()
