@@ -62,7 +62,7 @@ public static class Lab3Builder
         _ => p.description,
     };
 
-    static void AddInfoSources(Transform pcCase)
+    public static void AddInfoSources(Transform pcCase)
     {
         foreach (var part in Object.FindObjectsByType<PcPart>(FindObjectsSortMode.None))
         {
@@ -79,7 +79,7 @@ public static class Lab3Builder
         cs.specs = "Плата ATX · 7 слотів розширення · відсік БЖ знизу\nЛіва бічна кришка знята для складання";
     }
 
-    static void BuildCard(Transform head)
+    public static void BuildCard(Transform head)
     {
         var c = UiKit.WorldCanvas("Картка_деталі", null, new Vector2(640, 250), 0.0007f);
         var rt = (RectTransform)c.transform;
@@ -135,7 +135,7 @@ public static class Lab3Builder
         root.transform.SetPositionAndRotation(new Vector3(0.1f, 1.45f, 0.55f), Quaternion.Euler(20, 0, 0));
     }
 
-    static TMP_InputField[] BuildForm(RectTransform p, PartSocket[] sockets)
+    public static TMP_InputField[] BuildForm(RectTransform p, PartSocket[] sockets)
     {
         var f = p.gameObject.AddComponent<AssemblyForm>();
         UiKit.Label(p, "Назва_підпис", "Назва конфігурації", 30, 10, 270, 52);
@@ -162,7 +162,7 @@ public static class Lab3Builder
         return new[] { f.nameField, f.budgetField };
     }
 
-    static void BuildWizard(RectTransform p, PartSocket cpuSocket)
+    public static QuizWizard BuildWizard(RectTransform p, PartSocket cpuSocket)
     {
         var q = p.gameObject.AddComponent<QuizWizard>();
         q.stepLabel = UiKit.Label(p, "Крок", "Крок 1 з 6", 30, 6, 180, 36, 22, color: UiKit.Muted);
@@ -184,6 +184,7 @@ public static class Lab3Builder
         q.feedback = UiKit.Label(p, "Відгук", "", 30, 446, 720, 100, 22, TextAlignmentOptions.TopLeft);
         q.nextButton = UiKit.Button(p, "Кнопка_далі", "Далі", 770, 470, 200, 62, UiKit.Accent);
         q.cpuSocket = cpuSocket;
+        return q;
     }
 
     static void BuildHelp(RectTransform p)
@@ -201,9 +202,9 @@ public static class Lab3Builder
     }
 
     // Клавіатура під екраном – з'являється, коли вибрано поле форми
-    static void BuildKeyboard(Transform screen, TMP_InputField[] fields)
+    public static void BuildKeyboard(Transform screen, TMP_InputField[] fields, float top = 712)
     {
-        var kbRect = UiKit.Rect(screen, "Клавіатура", 0, 712, 1000, 330);
+        var kbRect = UiKit.Rect(screen, "Клавіатура", 0, top, 1000, 330);
         UiKit.Img(kbRect.gameObject, UiKit.Panel, true, false);
         var rows = new[] { "1234567890", "йцукенгшщзхї", "фівапролджє'", "ячсмитьбю" };
         const float key = 72, gap = 6;

@@ -6,3 +6,4 @@
 *.fbx binary
 *.wav binary
 *.unitypackage binary
+*.bat text eol=crlf
